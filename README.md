@@ -4,8 +4,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/latest"><b>⬇️ 下载最新版 v1.0.15（Windows x64）</b></a><br>
-  <sub>当前版本 <b>v1.0.15</b> · 上一版本 <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.14">v1.0.14</a></sub>
+  <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/latest"><b>⬇️ 下载最新版 v1.0.16（Windows x64）</b></a><br>
+  <sub>当前版本 <b>v1.0.16</b> · 上一版本 <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.15">v1.0.15</a></sub>
 </p>
 
 > 本仓库仅用于发布安装包、版本说明和界面预览，**不包含程序源代码**。
@@ -14,21 +14,20 @@
 
 | 版本 | 状态 | 更新内容 |
 | --- | --- | --- |
-| [v1.0.15](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.15) | 当前版本 | 新增 **VRAM 温度 / 占用率**、**Intel PCH 与 AMD 芯片组兼容**；PawnIO 自动安装 |
-| [v1.0.14](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.14) | 上一版本 | 新增 **南桥温度** 检测 |
-| [v1.0.13](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.13) | 初始版本 | |
+| [v1.0.16](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.16) | 当前版本 | 修复 NVIDIA App 冲突、单实例运行、设置页开源引用折叠；修复透明度与窗口收起异常 |
+| [v1.0.15](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.15) | 上一版本 | 新增 **VRAM 温度 / 占用率**、**Intel PCH 与 AMD 芯片组兼容**；PawnIO 自动安装 |
+| [v1.0.14](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.14) | 旧版本 | 新增 **南桥温度** 检测 |
+| [v1.0.13](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.13) | 旧版本 | 新增 1% Low 帧率显示、关于页面与设置弹窗优化等 |
 
-## v1.0.15 更新内容
+## v1.0.16 更新内容
 
-- **GPU 显卡框新增 VRAM 占用率与 VRAM 温度**，并调整顺序为：`GPU 占用率` → `GPU 温度` → `VRAM 占用率` → `VRAM 温度` → `风扇转速`。
-  - VRAM 温度：NVIDIA 优先读取 GPU Memory Junction，AMD / Intel 使用 GPU Memory 温度；显卡没有显存温度传感器时显示 `--`。
-  - VRAM 占用率：优先读取 GPU Memory Load，缺失时用已用 / 总显存计算。
-- **新增 Intel PCH 专用温度读取**：使用 PawnIO 官方 `IntelPCHThermal` 模块读取 Intel PCH 内部温度（支持 PWRM 与旧款 TBAR 两种设备路径）。
-- **主板/芯片组温度兼容性提高**：Intel / AMD 平台统一支持；有 ASUS AsIO3 时读取 AMD Promontory 21 芯片组，否则自动回退 LibreHardwareMonitor 的主板/芯片组温度，**不再强制要求 Armoury Crate**。「主板 南桥」组已改名为「主板/芯片组」。
-- **旧 AMD 平台 CPU 温度兼容**：AM3 / AM3+ 等平台 LHM 不提供核心温度时，回退到主板 SuperIO 的 CPU / Socket 温度。
-- **首次运行自动安装 PawnIO**：以管理员身份启动时会静默安装随包的官方 PawnIO 2.2.0 驱动，不需要手动运行安装脚本；发布包目录也移除了测试脚本和驱动安装包。
-- 扩大主板温度回退范围，包含 Northbridge / System / Motherboard / Mainboard / Auxiliary 等传感器。
-- 「关于」页面版本更新到 v1.0.15，补充 PawnIO / PawnIO Modules 开源引用；使用说明和 README 同步更新。
+- **修复与 NVIDIA App 的监控冲突**：帧率采集不再使用 PresentMon/ETW，只使用 DXGI Desktop Duplication，失败时降级为显示器刷新率；1% Low 仍由桌面复制的逐帧间隔计算。不再创建 `PM_Monitor` 会话，也不会与 NVIDIA App / FrameView SDK 争用帧率采集。
+- **自动清理旧版残留会话**：以管理员身份启动时会尝试停止 v1.0.15 及更早版本遗留的 `PM_Monitor` 实时 ETW 会话。若旧会话仍然存在，可以重启系统，或以管理员身份执行 `logman stop PM_Monitor -ets`。
+- **单实例运行**：同一 Windows 会话只允许运行一个 MUMU性能监控实例；已经运行时，再次双击 exe 或快捷方式会直接退出，不会再启动新的悬浮窗。提权 / 降权重启时实例锁会自动转移。
+- **设置页「开源引用」重新设计**：默认折叠，点击标题行展开；展开后分为「运行依赖 / 计算口径·参考 / 构建·打包」三组，共 14 项引用，并放入固定高度滚动区。修复展开后再收起时窗口高度未恢复、控件被拉伸或出现重影，以及收起时先停顿再突然缩回的抽动。
+- **修复低透明度变黑**：降低透明度时，浅色主题的卡片背景不再因低 alpha 被渲染成不透明深蓝黑色块；20% 透明度下背景保持半透明。
+- 移除随包和源码中的 `PresentMon.exe`，并从开源引用中移除对应的 PresentMon 条目。
+- README 和包内使用说明同步更新到 v1.0.16。
 
 ## 简介
 
@@ -37,7 +36,7 @@
 
 ## 功能特性
 
-- **实时帧率**：自动获取前台画面的实时 FPS，并显示 **1% Low**（最近 5 秒内按时间占比取最慢 1% 的帧率）；在部分环境下会降级显示显示器刷新率。
+- **实时帧率**：通过 DXGI Desktop Duplication 获取实时 FPS，并显示 **1% Low**（最近 5 秒内按时间占比取最慢 1% 的帧率）；在部分环境下会降级显示显示器刷新率。不启动 PresentMon/ETW，可与 NVIDIA App 的性能统计浮窗同时使用。
 - **GPU 监控**：GPU 占用率、GPU 温度、VRAM 占用率、VRAM 温度、风扇转速。
 - **CPU 监控**：占用率、温度、频率；AM3 / AM3+ 等旧平台可回退到主板 CPU / Socket 温度。
 - **内存监控**：占用率、温度（DDR4 / DDR5 SPD 温度传感器）。
@@ -47,30 +46,31 @@
 - **收起模式**：收起后只显示帧率、1% Low 与 GPU / CPU / RAM 占用率，适合常驻桌面角落。
 - **置顶与拖动**：窗口始终置顶，按住任意位置即可拖动。
 - **启动权限可选**：每次询问 / 默认管理员 / 默认普通用户，开机自启动也可在设置中开启。
-- **设置、免责声明与关于**：在设置中统一管理，并显示版本、作者和开源组件信息。
+- **单实例运行**：同一 Windows 会话只允许一个实例，重复双击 exe 或快捷方式不会启动新的悬浮窗。
+- **设置、免责声明与关于**：在设置中统一管理，并显示版本、作者和折叠的开源组件信息。
 
 ## 界面预览
 
 <p align="center">
-  <img src="preview-dark.png?v=1.0.15" width="300" alt="深色主题">
-  <img src="preview-light.png?v=1.0.15" width="300" alt="浅色主题">
+  <img src="preview-dark.png?v=1.0.16" width="300" alt="深色主题">
+  <img src="preview-light.png?v=1.0.16" width="300" alt="浅色主题">
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <img src="preview-settings.png?v=1.0.15" width="300" alt="设置与关于">
+      <img src="preview-settings.png?v=1.0.16" width="300" alt="设置与关于">
     </td>
     <td align="center" valign="top">
-      <img src="preview-collapsed.png?v=1.0.15" width="360" alt="收起模式"><br>
-      <img src="preview-permission.png?v=1.0.15" width="450" alt="启动权限询问">
+      <img src="preview-collapsed.png?v=1.0.16" width="360" alt="收起模式"><br>
+      <img src="preview-permission.png?v=1.0.16" width="450" alt="启动权限询问">
     </td>
   </tr>
 </table>
 
 ## 下载与安装
 
-1. 打开 [Releases](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases) 页面，下载最新的 `MUMU-Performance-Monitor-v1.0.15-win64.zip`。上一版本 v1.0.14 仍保留在它的 [Release 页面](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.14)。
+1. 打开 [Releases](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases) 页面，下载最新的 `MUMU-Performance-Monitor-v1.0.16-win64.zip`。上一版本 v1.0.15 仍保留在它的 [Release 页面](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.15)。
 2. 将压缩包完整解压到任意文件夹。
 3. **保持 `MUMU-Performance-Monitor.exe` 与 `_internal` 文件夹在同一目录**，双击 `MUMU-Performance-Monitor.exe` 启动即可。
 
@@ -80,10 +80,12 @@
 >
 > `v1.0.13` 及更早版本的 exe 名称为 `MUMU性能监控.exe`；`v1.0.14` 起改为 ASCII 的 `MUMU-Performance-Monitor.exe`，界面名称仍为「MUMU性能监控」。
 
+v1.0.16 压缩包 SHA-256：`3389B0147113E3019CA78ADFA42BEC53921D58CD2A457BAAB9B8DEE17C510012`
+
 ### 系统要求
 
 - Windows 10 / 11 64 位
-- 建议以管理员权限运行，以便读取 CPU、内存、主板/芯片组温度并启用完整的帧率采集
+- 建议以管理员权限运行，以便读取 CPU、内存、主板/芯片组温度；首次从旧版升级时，管理员权限也可用于清理旧版残留的 ETW 会话
 - 普通权限也可运行，此时内存温度、CPU 温度和主板/芯片组温度会显示 `--`
 - 主板/芯片组温度：Intel 平台使用 PawnIO IntelPCHThermal 模块；AMD 平台有 AsIO3 时读取 Promontory 21 芯片组，否则回退到 LibreHardwareMonitor；仍然不可用时显示 `--`
 - 内存温度需要 DDR4 / DDR5 内存条的 SPD 温度传感器；DDR3 通常无法读取
@@ -97,6 +99,8 @@
 - 若当前不是管理员，选择「是」会请求 Windows UAC 提权；选择「否」则以普通权限启动。
 - 也可以在设置中改为默认管理员、默认普通用户或每次询问（下次启动生效）。
 - 如果系统还没有 PawnIO 驱动，以管理员身份启动时会自动静默安装；安装失败或提示需要重启时，重启电脑后再试。
+- 同一 Windows 会话只允许运行一个实例；程序已在运行时，再次双击 exe 或快捷方式会直接退出。
+- 从 v1.0.15 升级时，请先右键退出旧版，再启动 v1.0.16；新版以管理员身份启动时会自动尝试清理旧版残留的 `PM_Monitor` 会话。
 
 > 本版本尚未进行数字签名，Windows SmartScreen 可能提示未知发布者。点击「更多信息 → 仍要运行」即可。
 
@@ -106,6 +110,7 @@
 - **收起 / 展开**：点击标题栏右侧的箭头按钮。
 - **切换主题**：点击月亮 / 太阳按钮切换黑色和白色主题。
 - **设置**：点击齿轮按钮，可设置开机自启动、启动权限和透明度，也可以查看关于信息。
+- **开源引用**：设置中的「开源引用」默认折叠，点击标题行展开；展开后可在滚动列表中查看依赖组件、许可证和项目链接。
 - **退出**：在窗口上点击右键，选择退出。
 - **开机自启动**：在设置中勾选「开机自启动」后会为当前用户写入启动项。
 
@@ -145,7 +150,11 @@ icacls "<程序文件夹>" /setintegritylevel (OI)(CI)High /T
 
 **为什么帧率显示的是 60 而不是实际游戏帧率？**
 
-帧率读取依赖 PresentMon 或桌面复制。若当前环境无法实时捕获，程序会降级显示显示器的刷新率，因此看起来是 60。以管理员权限运行通常能改善帧率读取效果。
+帧率通过桌面复制读取显示输出。如果当前环境无法实时捕获（例如远程桌面或无桌面输出），程序会降级显示显示器的刷新率，因此看起来可能是 60。v1.0.16 不再使用 PresentMon/ETW。
+
+**MUMU 和 NVIDIA App 的统计浮窗能同时使用吗？**
+
+v1.0.16 已不再创建 PresentMon/ETW 会话，正常情况下可以与 NVIDIA App 的性能统计浮窗同时使用。若升级后 NVIDIA 的 FPS 仍显示 N/A，请确认旧版 v1.0.15 已退出，重启电脑后再试，或在管理员终端执行 `logman stop PM_Monitor -ets` 后重新打开 NVIDIA App。NVIDIA App 自身也有 FPS N/A 的已知问题；若清理旧会话并重启后仍没有数据，可尝试修复或重新安装 NVIDIA App。
 
 **1% Low 和帧率有什么区别？**
 
@@ -157,7 +166,7 @@ icacls "<程序文件夹>" /setintegritylevel (OI)(CI)High /T
 
 ## 关于
 
-- **程序版本**：v1.0.15
+- **程序版本**：v1.0.16
 - **作者**：MUMU_暮木（Developer & Designer）
 - **工作室**：MUMU AUDIO
 - **版权**：Copyright © 2026 MUMU AUDIO. All rights reserved.
@@ -183,7 +192,6 @@ icacls "<程序文件夹>" /setintegritylevel (OI)(CI)High /T
 - [HidSharp](https://github.com/IntergatedCircuits/HidSharp)（James F. Bellinger，Apache-2.0）
 - [Task Scheduler Managed Wrapper](https://github.com/dahall/TaskScheduler)（David Hall，MIT）
 - [Microsoft .NET libraries](https://github.com/dotnet/runtime)（Microsoft，MIT）
-- [PresentMon](https://github.com/GameTechDev/PresentMon)（Intel，MIT）
 
 **1% Low 计算口径参考**
 

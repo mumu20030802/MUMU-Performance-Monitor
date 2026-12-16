@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.png" alt="MUMU性能监控">
+  <img src="banner.png?v=1.0.15" alt="MUMU性能监控">
 </p>
 
 <p align="center">

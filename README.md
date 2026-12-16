@@ -56,18 +56,18 @@
 ## 界面预览
 
 <p align="center">
-  <img src="preview-dark.png" width="300" alt="深色主题">
-  <img src="preview-light.png" width="300" alt="浅色主题">
+  <img src="preview-dark.png?v=1.0.15" width="300" alt="深色主题">
+  <img src="preview-light.png?v=1.0.15" width="300" alt="浅色主题">
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <img src="preview-settings.png" width="300" alt="设置与关于">
+      <img src="preview-settings.png?v=1.0.15" width="300" alt="设置与关于">
     </td>
     <td align="center" valign="top">
-      <img src="preview-collapsed.png" width="360" alt="收起模式"><br>
-      <img src="preview-permission.png" width="450" alt="启动权限询问">
+      <img src="preview-collapsed.png?v=1.0.15" width="360" alt="收起模式"><br>
+      <img src="preview-permission.png?v=1.0.15" width="450" alt="启动权限询问">
     </td>
   </tr>
 </table>

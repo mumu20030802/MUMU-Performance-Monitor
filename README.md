@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="banner.png?v=1.0.15-2" alt="MUMU性能监控">
-</p>
-
-<p align="center">
   <b>Windows 实时性能监控悬浮窗</b><br>
   FPS · 1% Low · GPU · VRAM · CPU · 内存 · 主板/芯片组
 </p>

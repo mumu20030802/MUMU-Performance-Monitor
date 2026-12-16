@@ -4,14 +4,30 @@
 
 <p align="center">
   <b>Windows 实时性能监控悬浮窗</b><br>
-  FPS · 1% Low · GPU · CPU · 内存温度与占用率
+  FPS · 1% Low · GPU · CPU · 内存 · 南桥温度
 </p>
 
 <p align="center">
-  <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/latest"><b>⬇️ 下载最新版 v1.0.13（Windows x64）</b></a>
+  <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/latest"><b>⬇️ 下载最新版 v1.0.14（Windows x64）</b></a><br>
+  <sub>当前版本 <b>v1.0.14</b> · 上一版本 <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.13">v1.0.13</a></sub>
 </p>
 
 > 本仓库仅用于发布安装包、版本说明和界面预览，**不包含程序源代码**。
+
+## 版本历史
+
+| 版本 | 状态 | 更新内容 |
+| --- | --- | --- |
+| [v1.0.14](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.14) | 当前版本 | 新增 **南桥温度** 检测 |
+| [v1.0.13](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.13) | 上一版本 | 新增 1% Low 帧率显示、关于页面与设置弹窗优化等 |
+
+## v1.0.14 更新内容
+
+- **新增「主板 南桥 / 温度」检测**：AMD Promontory 21 平台通过系统已安装的 **ASUS AsIO3** 驱动读取芯片组内部温度；其他平台优先回退 LibreHardwareMonitor 的 Southbridge / Chipset / PCH 传感器。
+- 可执行文件调整为 ASCII 名称 `MUMU-Performance-Monitor.exe`，界面、窗口标题和桌面快捷方式仍显示「MUMU性能监控」；这是在当前环境下让 ASIO3 正常初始化所需的兼容调整。
+- 新增开机自启动路径自动修复：移动或升级程序文件夹后，运行一次程序即可自动更新自启动路径。
+- 「关于」页面版本更新到 v1.0.14，并补充 prom21-xhci 参考。
+- 更新使用说明、README 与打包说明。
 
 ## 简介
 
@@ -24,6 +40,7 @@
 - **GPU 监控**：占用率、温度、风扇转速。
 - **CPU 监控**：占用率、温度、频率。
 - **内存监控**：占用率、温度。
+- **南桥温度**：AMD Promontory 21 平台读取主板芯片组（南桥）内部温度；需要 Armoury Crate 提供的 ASUS AsIO3 驱动与管理员权限，其他平台回退 LHM 或显示 `--`。
 - **黑色 / 白色主题**：一键切换深色和浅色外观。
 - **自定义透明度**：20%～100% 实时调节，背景和文字一起变化。
 - **收起模式**：收起后只显示帧率、1% Low 与 GPU / CPU / RAM 占用率，适合常驻桌面角落。
@@ -52,17 +69,21 @@
 
 ## 下载与安装
 
-1. 打开 [Releases](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases) 页面，下载 `MUMU-Performance-Monitor-v1.0.13-win64.zip`。
+1. 打开 [Releases](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases) 页面，下载最新的 `MUMU-Performance-Monitor-v1.0.14-win64.zip`。上一版本 v1.0.13 仍保留在它的 [Release 页面](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.13)。
 2. 将压缩包完整解压到任意文件夹。
-3. **保持 `MUMU性能监控.exe` 与 `_internal` 文件夹在同一目录**，双击 `MUMU性能监控.exe` 启动即可。
+3. **保持 `MUMU-Performance-Monitor.exe` 与 `_internal` 文件夹在同一目录**，双击 `MUMU-Performance-Monitor.exe` 启动即可。
 
 > 本项目为免安装绿色版，不需要运行安装程序；请不要只复制 exe，否则程序无法正常启动。
+>
+> `v1.0.13` 及更早版本的 exe 名称为 `MUMU性能监控.exe`；`v1.0.14` 起改为 ASCII 的 `MUMU-Performance-Monitor.exe`，界面名称仍为「MUMU性能监控」。
 
 ### 系统要求
 
 - Windows 10 / 11 64 位
 - 建议以管理员权限运行，以便读取 CPU / 内存温度并启用完整的帧率采集
 - 普通权限也可运行，此时内存温度和 CPU 温度会显示 `--`
+- 南桥温度：AMD Promontory 21（B650 / B850 / X870 等）需要系统已安装 Armoury Crate（提供 ASUS AsIO3 驱动）并具有管理员权限；其他平台优先回退 LibreHardwareMonitor，无法读取时显示 `--`
+- 如果程序文件夹带有 Windows 的 `Low Mandatory Level`（部分下载 / 沙盒目录），程序会以低完整性运行，ASIO3 与开机自启动写入会被系统拒绝；请将整个文件夹移到普通目录，或以管理员身份执行 `icacls "<程序文件夹>" /setintegritylevel (OI)(CI)High /T` 后重新启动
 
 ### 首次启动
 
@@ -71,6 +92,7 @@
 - 点击《免责声明》可以查看完整条款。
 - 若当前不是管理员，选择「是」会请求 Windows UAC 提权；选择「否」则以普通权限启动。
 - 也可以在设置中改为默认管理员、默认普通用户或每次询问（下次启动生效）。
+- 南桥温度还需要系统已安装 Armoury Crate（ASUS AsIO3 驱动）；普通权限下显示 `--`。
 
 > 本程序未做数字签名，Windows SmartScreen 可能提示未知发布者。点击「更多信息 → 仍要运行」即可。
 
@@ -88,6 +110,18 @@
 **为什么内存温度和 CPU 温度显示 `--`？**
 
 请先确认是否以管理员权限启动。内存温度还需要 DDR5 内存条的 SPD 温度传感器支持；如果内存条不支持或传感器不可用，就会一直显示 `--`。
+
+**为什么南桥温度显示 `--`？**
+
+请先确认是以管理员权限启动，并且系统已安装 Armoury Crate（需要 ASUS AsIO3 驱动）。AMD Promontory 21 平台通过 AsIO3 读取芯片组内部温度；LibreHardwareMonitor 在部分主板上不暴露该传感器，其他平台会回退到 LHM，读不到时显示 `--`。
+
+如果程序文件夹位于低完整性目录（`Low Mandatory Level`），Windows 会拒绝 ASIO3 初始化，南桥温度和开机自启动都无法工作。请把整个文件夹移到普通目录，或以管理员身份执行：
+
+```powershell
+icacls "<程序文件夹>" /setintegritylevel (OI)(CI)High /T
+```
+
+然后重新启动程序。
 
 **为什么 GPU 风扇转速显示 `--`？**
 
@@ -107,7 +141,7 @@
 
 ## 关于
 
-- **程序版本**：v1.0.13
+- **程序版本**：v1.0.14
 - **作者**：MUMU_暮木（Developer & Designer）
 - **工作室**：MUMU AUDIO
 - **版权**：Copyright © 2026 MUMU AUDIO. All rights reserved.
@@ -136,6 +170,10 @@
 **1% Low 计算口径参考**
 
 - [CapFrameX](https://github.com/CXWorld/CapFrameX)（MIT；仅作为 1% Low 计算口径参考，未使用其代码）
+
+**南桥温度参考**
+
+- [prom21-xhci 驱动](https://github.com/torvalds/linux/blob/master/drivers/hwmon/prom21-xhci.c)（GPL-2.0；仅作为南桥温度读取协议参考，未使用其代码）
 
 **构建 / 打包**
 

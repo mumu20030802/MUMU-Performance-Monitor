@@ -18,7 +18,7 @@
 | [v1.0.16](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.16) | 上一版本 | 修复 NVIDIA App 冲突、单实例运行、设置页开源引用折叠；修复透明度与窗口收起异常 |
 | [v1.0.15](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.15) | 旧版本 | 新增 **VRAM 温度 / 占用率**、**Intel PCH 与 AMD 芯片组兼容**；PawnIO 自动安装 |
 | [v1.0.14](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.14) | 旧版本 | 新增 **南桥温度** 检测 |
-| [v1.0.13](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.13) | 旧版本 | 新增 1% Low 帧率显示、关于页面与设置弹窗优化等 |
+| [v1.0.13](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.13) | 初始版本 |  |
 
 ## v1.0.17 更新内容
 
@@ -82,7 +82,6 @@
 >
 > `v1.0.13` 及更早版本的 exe 名称为 `MUMU性能监控.exe`；`v1.0.14` 起改为 ASCII 的 `MUMU-Performance-Monitor.exe`，界面名称仍为「MUMU性能监控」。
 
-v1.0.17 压缩包 SHA-256：`8FF2FDB20D56516DAA31099059E59D0E5614FA81E42D1812926594168FAF743B`
 
 ### 系统要求
 

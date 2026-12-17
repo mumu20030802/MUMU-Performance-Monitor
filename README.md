@@ -1,11 +1,11 @@
 <p align="center">
   <b>Windows 实时性能监控悬浮窗</b><br>
-  FPS · 1% Low · GPU · VRAM · CPU · 内存 · 主板/芯片组
+  FPS · 1% Low · GPU · VRAM · CPU · 内存 · 网络 · 主板/芯片组
 </p>
 
 <p align="center">
-  <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/latest"><b>⬇️ 下载最新版 v1.0.16（Windows x64）</b></a><br>
-  <sub>当前版本 <b>v1.0.16</b> · 上一版本 <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.15">v1.0.15</a></sub>
+  <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/latest"><b>⬇️ 下载最新版 v1.0.17（Windows x64）</b></a><br>
+  <sub>当前版本 <b>v1.0.17</b> · 上一版本 <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.16">v1.0.16</a></sub>
 </p>
 
 > 本仓库仅用于发布安装包、版本说明和界面预览，**不包含程序源代码**。
@@ -14,20 +14,20 @@
 
 | 版本 | 状态 | 更新内容 |
 | --- | --- | --- |
-| [v1.0.16](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.16) | 当前版本 | 修复 NVIDIA App 冲突、单实例运行、设置页开源引用折叠；修复透明度与窗口收起异常 |
-| [v1.0.15](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.15) | 上一版本 | 新增 **VRAM 温度 / 占用率**、**Intel PCH 与 AMD 芯片组兼容**；PawnIO 自动安装 |
+| [v1.0.17](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.17) | 当前版本 | 液态玻璃界面、系统托盘、网络延迟与上下行速率、圆形透明度拉杆；修复免责声明焦点虚线框 |
+| [v1.0.16](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.16) | 上一版本 | 修复 NVIDIA App 冲突、单实例运行、设置页开源引用折叠；修复透明度与窗口收起异常 |
+| [v1.0.15](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.15) | 旧版本 | 新增 **VRAM 温度 / 占用率**、**Intel PCH 与 AMD 芯片组兼容**；PawnIO 自动安装 |
 | [v1.0.14](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.14) | 旧版本 | 新增 **南桥温度** 检测 |
-| [v1.0.13](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.13) | 初始版本 |  |
+| [v1.0.13](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.13) | 旧版本 | 新增 1% Low 帧率显示、关于页面与设置弹窗优化等 |
 
-## v1.0.16 更新内容
+## v1.0.17 更新内容
 
-- **修复与 NVIDIA App 的监控冲突**：帧率采集不再使用 PresentMon/ETW，只使用 DXGI Desktop Duplication，失败时降级为显示器刷新率；1% Low 仍由桌面复制的逐帧间隔计算。不再创建 `PM_Monitor` 会话，也不会与 NVIDIA App / FrameView SDK 争用帧率采集。
-- **自动清理旧版残留会话**：以管理员身份启动时会尝试停止 v1.0.15 及更早版本遗留的 `PM_Monitor` 实时 ETW 会话。若旧会话仍然存在，可以重启系统，或以管理员身份执行 `logman stop PM_Monitor -ets`。
-- **单实例运行**：同一 Windows 会话只允许运行一个 MUMU性能监控实例；已经运行时，再次双击 exe 或快捷方式会直接退出，不会再启动新的悬浮窗。提权 / 降权重启时实例锁会自动转移。
-- **设置页「开源引用」重新设计**：默认折叠，点击标题行展开；展开后分为「运行依赖 / 计算口径·参考 / 构建·打包」三组，共 14 项引用，并放入固定高度滚动区。修复展开后再收起时窗口高度未恢复、控件被拉伸或出现重影，以及收起时先停顿再突然缩回的抽动。
-- **修复低透明度变黑**：降低透明度时，浅色主题的卡片背景不再因低 alpha 被渲染成不透明深蓝黑色块；20% 透明度下背景保持半透明。
-- 移除随包和源码中的 `PresentMon.exe`，并从开源引用中移除对应的 PresentMon 条目。
-- README 和包内使用说明同步更新到 v1.0.16。
+- **液态玻璃质感界面**：黑白主题均采用多层半透明渐变、柔和高光描边、更大圆角与胶囊按钮；设置、免责声明、权限询问和提示气泡同步适配。
+- **新增系统托盘**：主窗口不再出现在任务栏和 Alt+Tab；托盘图标位于系统通知区域（可能收进隐藏图标区）。左键单击切换显示 / 隐藏，右键菜单提供显示、隐藏、设置和退出。关闭窗口默认隐藏到托盘，需在窗口或托盘菜单选择「退出」才真正退出。
+- **新增网络监测**：显示当前延迟、实时上行速率、实时下行速率，收起模式显示延迟。延迟通过 ICMP 探测公共 DNS 获取，上下行统计所有在线非回环网卡流量；网络卡片只显示延迟与速率。
+- **透明度拉杆**：改为自绘的 13×13 逻辑像素正圆玻璃拉杆，带渐变高光，不再出现椭圆。
+- **修复免责声明焦点虚线框**：点击《免责声明》以及开源引用链接后不再残留虚线焦点框。
+- README、使用说明与「关于」版本同步更新到 v1.0.17。
 
 ## 简介
 
@@ -41,36 +41,38 @@
 - **CPU 监控**：占用率、温度、频率；AM3 / AM3+ 等旧平台可回退到主板 CPU / Socket 温度。
 - **内存监控**：占用率、温度（DDR4 / DDR5 SPD 温度传感器）。
 - **主板/芯片组温度**：Intel 平台优先通过 PawnIO IntelPCHThermal 模块读取 PCH 温度；AMD 平台有 AsIO3 时读取 Promontory 21，否则使用 LHM 的芯片组 / 主板温度；读不到时显示 `--`。
-- **黑色 / 白色主题**：一键切换深色和浅色外观。
+- **网络监测**：当前延迟、实时上行速率、实时下行速率。延迟通过 ICMP 探测公共 DNS 获取；上下行统计在线非回环网卡的流量，包含系统其他程序。
+- **液态玻璃主题**：黑色 / 白色主题一键切换，采用半透明渐变、柔和高光描边与圆角玻璃卡片。
 - **自定义透明度**：20%～100% 实时调节，背景和文字一起变化。
-- **收起模式**：收起后只显示帧率、1% Low 与 GPU / CPU / RAM 占用率，适合常驻桌面角落。
+- **收起模式**：收起后只显示帧率、1% Low、GPU / CPU / RAM 占用率与延迟，适合常驻桌面角落。
 - **置顶与拖动**：窗口始终置顶，按住任意位置即可拖动。
 - **启动权限可选**：每次询问 / 默认管理员 / 默认普通用户，开机自启动也可在设置中开启。
 - **单实例运行**：同一 Windows 会话只允许一个实例，重复双击 exe 或快捷方式不会启动新的悬浮窗。
+- **系统托盘运行**：不占用任务栏按钮；托盘图标可显示 / 隐藏窗口、打开设置或退出。
 - **设置、免责声明与关于**：在设置中统一管理，并显示版本、作者和折叠的开源组件信息。
 
 ## 界面预览
 
 <p align="center">
-  <img src="preview-dark.png?v=1.0.16" width="300" alt="深色主题">
-  <img src="preview-light.png?v=1.0.16" width="300" alt="浅色主题">
+  <img src="preview-dark.png?v=1.0.17" width="300" alt="深色主题">
+  <img src="preview-light.png?v=1.0.17" width="300" alt="浅色主题">
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <img src="preview-settings.png?v=1.0.16" width="300" alt="设置与关于">
+      <img src="preview-settings.png?v=1.0.17" width="300" alt="设置与关于">
     </td>
     <td align="center" valign="top">
-      <img src="preview-collapsed.png?v=1.0.16" width="360" alt="收起模式"><br>
-      <img src="preview-permission.png?v=1.0.16" width="450" alt="启动权限询问">
+      <img src="preview-collapsed.png?v=1.0.17" width="360" alt="收起模式"><br>
+      <img src="preview-permission.png?v=1.0.17" width="450" alt="启动权限询问">
     </td>
   </tr>
 </table>
 
 ## 下载与安装
 
-1. 打开 [Releases](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases) 页面，下载最新的 `MUMU-Performance-Monitor-v1.0.16-win64.zip`。上一版本 v1.0.15 仍保留在它的 [Release 页面](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.15)。
+1. 打开 [Releases](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases) 页面，下载最新的 `MUMU-Performance-Monitor-v1.0.17-win64.zip`。上一版本 v1.0.16 仍保留在它的 [Release 页面](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.16)。
 2. 将压缩包完整解压到任意文件夹。
 3. **保持 `MUMU-Performance-Monitor.exe` 与 `_internal` 文件夹在同一目录**，双击 `MUMU-Performance-Monitor.exe` 启动即可。
 
@@ -80,12 +82,12 @@
 >
 > `v1.0.13` 及更早版本的 exe 名称为 `MUMU性能监控.exe`；`v1.0.14` 起改为 ASCII 的 `MUMU-Performance-Monitor.exe`，界面名称仍为「MUMU性能监控」。
 
-v1.0.16 压缩包 SHA-256：`3389B0147113E3019CA78ADFA42BEC53921D58CD2A457BAAB9B8DEE17C510012`
+v1.0.17 压缩包 SHA-256：`8FF2FDB20D56516DAA31099059E59D0E5614FA81E42D1812926594168FAF743B`
 
 ### 系统要求
 
 - Windows 10 / 11 64 位
-- 建议以管理员权限运行，以便读取 CPU、内存、主板/芯片组温度；首次从旧版升级时，管理员权限也可用于清理旧版残留的 ETW 会话
+- 建议以管理员权限运行，以便读取 CPU、内存、主板/芯片组温度；从旧版升级时，管理员权限也可用于清理旧版残留的 ETW 会话
 - 普通权限也可运行，此时内存温度、CPU 温度和主板/芯片组温度会显示 `--`
 - 主板/芯片组温度：Intel 平台使用 PawnIO IntelPCHThermal 模块；AMD 平台有 AsIO3 时读取 Promontory 21 芯片组，否则回退到 LibreHardwareMonitor；仍然不可用时显示 `--`
 - 内存温度需要 DDR4 / DDR5 内存条的 SPD 温度传感器；DDR3 通常无法读取
@@ -100,7 +102,9 @@ v1.0.16 压缩包 SHA-256：`3389B0147113E3019CA78ADFA42BEC53921D58CD2A457BAAB9B
 - 也可以在设置中改为默认管理员、默认普通用户或每次询问（下次启动生效）。
 - 如果系统还没有 PawnIO 驱动，以管理员身份启动时会自动静默安装；安装失败或提示需要重启时，重启电脑后再试。
 - 同一 Windows 会话只允许运行一个实例；程序已在运行时，再次双击 exe 或快捷方式会直接退出。
-- 从 v1.0.15 升级时，请先右键退出旧版，再启动 v1.0.16；新版以管理员身份启动时会自动尝试清理旧版残留的 `PM_Monitor` 会话。
+- 主窗口不再占用任务栏；运行后请在 Windows 通知区域（可能收进隐藏图标区，可点击任务栏的 `^` 查看）找到托盘图标。左键单击可切换显示 / 隐藏；右键菜单可打开设置或退出。
+- 关闭窗口默认只隐藏到托盘，要真正退出请在监控窗口右键菜单或托盘菜单选择「退出监控」/「退出 MUMU性能监控」。
+- 从 v1.0.16 或更早版本升级时，请先退出旧版，再启动 v1.0.17；新版以管理员身份启动时会自动尝试清理旧版残留的 `PM_Monitor` 会话。
 
 > 本版本尚未进行数字签名，Windows SmartScreen 可能提示未知发布者。点击「更多信息 → 仍要运行」即可。
 
@@ -111,7 +115,8 @@ v1.0.16 压缩包 SHA-256：`3389B0147113E3019CA78ADFA42BEC53921D58CD2A457BAAB9B
 - **切换主题**：点击月亮 / 太阳按钮切换黑色和白色主题。
 - **设置**：点击齿轮按钮，可设置开机自启动、启动权限和透明度，也可以查看关于信息。
 - **开源引用**：设置中的「开源引用」默认折叠，点击标题行展开；展开后可在滚动列表中查看依赖组件、许可证和项目链接。
-- **退出**：在窗口上点击右键，选择退出。
+- **系统托盘**：左键单击托盘图标显示 / 隐藏窗口；右键托盘图标可选择「显示监控窗口」「隐藏到托盘」「设置」「退出」。
+- **退出**：在监控窗口上点击右键选择「退出监控」，或右键托盘图标选择「退出」；关闭窗口默认只会隐藏到托盘。
 - **开机自启动**：在设置中勾选「开机自启动」后会为当前用户写入启动项。
 
 ## 常见问题
@@ -162,11 +167,15 @@ v1.0.16 已不再创建 PresentMon/ETW 会话，正常情况下可以与 NVIDIA 
 
 **程序会联网或上传数据吗？**
 
-不会。本程序只在本机读取系统指标，没有账号登录、云同步或联网上传功能。
+除了网络延迟检测外，本程序不主动联网。网络延迟检测约每秒向一个公共 DNS（`223.5.5.5` 或 `119.29.29.29`）发送一次不含个人数据的 ICMP Echo 探测包，用于显示当前延迟；不会上传监控数据。它没有账号登录、云同步或遥测上报功能。
+
+**网络延迟和上下行速率是怎么来的？**
+
+延迟是程序用 Windows ICMP API 测量到公共 DNS 的往返时间，约每秒一次；启动时会选择一个能响应的 DNS，之后持续探测同一目标，连续 8 次失败才尝试备用目标。它反映的是到该公共 DNS 的延迟，不是游戏服务器的延迟，也不是宽带测速。上下行速率来自 `psutil` 的本机网卡字节计数，统计所有在线非回环网卡，包含系统其他程序的流量。
 
 ## 关于
 
-- **程序版本**：v1.0.16
+- **程序版本**：v1.0.17
 - **作者**：MUMU_暮木（Developer & Designer）
 - **工作室**：MUMU AUDIO
 - **版权**：Copyright © 2026 MUMU AUDIO. All rights reserved.
@@ -204,6 +213,11 @@ v1.0.16 已不再创建 PresentMon/ETW 会话，正常情况下可以与 NVIDIA 
 **构建 / 打包**
 
 - [PyInstaller](https://github.com/pyinstaller/pyinstaller)（PyInstaller Development Team，GPL-2.0 + bootloader exception）
+
+**界面设计参考（未引入依赖或代码）**
+
+- [liquid-glass-pyqt6](https://github.com/Xinzhe99/liquid-glass-pyqt6)（MIT）——参考其玻璃渐变、镜面高光、圆角与玻璃滑杆的视觉方向。
+- [glass-refraction](https://github.com/Z1Code/glass-refraction)——参考其液态玻璃的高光边缘与折射层次思路。
 
 以上组件按其各自的开源许可证分发，版权归原作者所有。
 

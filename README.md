@@ -4,8 +4,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/latest"><b>⬇️ 下载最新版 v1.0.17（Windows x64）</b></a><br>
-  <sub>当前版本 <b>v1.0.17</b> · 上一版本 <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.16">v1.0.16</a></sub>
+  <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/latest"><b>⬇️ 下载最新版 v1.0.18（Windows x64）</b></a><br>
+  <sub>当前版本 <b>v1.0.18</b> · 上一版本 <a href="https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.17">v1.0.17</a></sub>
 </p>
 
 > 本仓库仅用于发布安装包、版本说明和界面预览，**不包含程序源代码**。
@@ -14,11 +14,21 @@
 
 | 版本 | 状态 | 更新内容 |
 | --- | --- | --- |
-| [v1.0.17](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.17) | 当前版本 | 液态玻璃界面、系统托盘、网络延迟与上下行速率、圆形透明度拉杆；修复免责声明焦点虚线框 |
-| [v1.0.16](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.16) | 上一版本 | 修复 NVIDIA App 冲突、单实例运行、设置页开源引用折叠；修复透明度与窗口收起异常 |
+| [v1.0.18](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.18) | 当前版本 | 新增完整 / 收起 / 极简单行 HUD、半透明磨砂玻璃和大圆角；更直观的模式按钮，极简 HUD 跟随主题与透明度 |
+| [v1.0.17](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.17) | 上一版本 | 液态玻璃界面、系统托盘、网络延迟与上下行速率、圆形透明度拉杆；修复免责声明焦点虚线框 |
+| [v1.0.16](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.16) | 旧版本 | 修复 NVIDIA App 冲突、单实例运行、设置页开源引用折叠；修复透明度与窗口收起异常 |
 | [v1.0.15](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.15) | 旧版本 | 新增 **VRAM 温度 / 占用率**、**Intel PCH 与 AMD 芯片组兼容**；PawnIO 自动安装 |
 | [v1.0.14](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.14) | 旧版本 | 新增 **南桥温度** 检测 |
 | [v1.0.13](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.13) | 初始版本 |  |
+
+## v1.0.18 更新内容
+
+- **新增单行极简 HUD**：独立置顶的极简单行模式，显示 `FPS`、`1%LOW`、`GPU`、`CPU`、`NET` 五项指标；固定在当前显示器右上角，顶部、右侧各保留与完整 / 收起模式一致的 8px 留白。不显示标题栏，只保留黑白主题、设置、返回三个图标按钮，其余区域鼠标穿透。
+- **固定列宽与右对齐数值**：五个指标各有固定列宽，以竖线分隔；数值在固定槽位内右对齐，位数增加时向左扩展，单位、相邻列和分隔线保持固定。`1%LOW` 去掉 `FPS` 单位并收紧列宽，整体 HUD 宽度收窄到 548px。
+- **半透明磨砂玻璃**：极简 HUD 实时截取并柔焦模糊后方画面，再叠加与完整 / 收起模式同一套黑白主题的 `panel_bg` 颜色；自带大圆角与玻璃高光描边，窗口像素具有真实半透明，不依赖 Windows 系统透明效果。
+- **主题与透明度同步**：极简 HUD 使用和完整 / 收起相同的 `value`、`label`、按钮与描边颜色；设置里的透明度滑杆对三种模式的背景和文字均实时生效（20%～100%）。
+- **更直观的模式切换**：原来的三态循环按钮拆成独立的「收起 / 展开」按钮和「极简 HUD」按钮（三条渐短横线图标），点击可直接进入极简。极简 HUD 的返回按钮使用相同图标：从完整 / 展开进入就返回完整，从收起进入就返回收起，并恢复进入前的位置。收起模式宽度调整为 262px，标题栏不拥挤。
+- README、使用说明与「关于」版本同步更新到 v1.0.18。
 
 ## v1.0.17 更新内容
 
@@ -33,6 +43,7 @@
 
 **MUMU性能监控** 是一个轻量、可拖动、始终置顶的 Windows 桌面性能监控悬浮窗。
 它把游戏和日常使用中最常看的指标集中在一个小窗口里，随时看一眼就能了解当前机器状态。
+v1.0.18 起提供完整、收起和单行极简 HUD 三种显示模式。
 
 ## 功能特性
 
@@ -43,9 +54,12 @@
 - **主板/芯片组温度**：Intel 平台优先通过 PawnIO IntelPCHThermal 模块读取 PCH 温度；AMD 平台有 AsIO3 时读取 Promontory 21，否则使用 LHM 的芯片组 / 主板温度；读不到时显示 `--`。
 - **网络监测**：当前延迟、实时上行速率、实时下行速率。延迟通过 ICMP 探测公共 DNS 获取；上下行统计在线非回环网卡的流量，包含系统其他程序。
 - **液态玻璃主题**：黑色 / 白色主题一键切换，采用半透明渐变、柔和高光描边与圆角玻璃卡片。
-- **自定义透明度**：20%～100% 实时调节，背景和文字一起变化。
+- **单行极简 HUD**：独立置顶的单行显示 `FPS`、`1%LOW`、`GPU`、`CPU`、`NET`；固定在当前显示器右上角，顶部、右侧保留 8px 留白。五个指标固定列宽、数值右对齐、竖线分隔。
+- **半透明磨砂玻璃**：极简 HUD 实时截取并柔焦模糊后方画面，再叠加与完整 / 收起模式同一套主题的颜色；真实半透明，圆角抗锯齿，带主题高光描边。
+- **更直观的模式切换**：标题栏有独立的收起 / 展开按钮和极简 HUD 按钮；极简 HUD 的返回按钮与进入按钮同图标，从完整 / 展开进入即返回完整、从收起进入即返回收起，并恢复进入前的位置。
+- **自定义透明度**：20%～100% 实时调节，完整 / 收起 / 极简三种模式的背景和文字一起变化。
 - **收起模式**：收起后只显示帧率、1% Low、GPU / CPU / RAM 占用率与延迟，适合常驻桌面角落。
-- **置顶与拖动**：窗口始终置顶，按住任意位置即可拖动。
+- **置顶与拖动**：完整 / 收起模式始终置顶，按住任意位置即可拖动；极简 HUD 固定在右上角不能拖动，除黑白主题、设置、返回三个按钮外整窗鼠标穿透。
 - **启动权限可选**：每次询问 / 默认管理员 / 默认普通用户，开机自启动也可在设置中开启。
 - **单实例运行**：同一 Windows 会话只允许一个实例，重复双击 exe 或快捷方式不会启动新的悬浮窗。
 - **系统托盘运行**：不占用任务栏按钮；托盘图标可显示 / 隐藏窗口、打开设置或退出。
@@ -54,25 +68,29 @@
 ## 界面预览
 
 <p align="center">
-  <img src="preview-dark.png?v=1.0.17" width="300" alt="深色主题">
-  <img src="preview-light.png?v=1.0.17" width="300" alt="浅色主题">
+  <img src="preview-dark.png?v=1.0.18" width="300" alt="深色主题">
+  <img src="preview-light.png?v=1.0.18" width="300" alt="浅色主题">
+</p>
+
+<p align="center">
+  <img src="preview-mini.png?v=1.0.18" width="480" alt="单行极简 HUD">
 </p>
 
 <table align="center">
   <tr>
     <td align="center" valign="top">
-      <img src="preview-settings.png?v=1.0.17" width="300" alt="设置与关于">
+      <img src="preview-settings.png?v=1.0.18" width="300" alt="设置与关于">
     </td>
     <td align="center" valign="top">
-      <img src="preview-collapsed.png?v=1.0.17" width="360" alt="收起模式"><br>
-      <img src="preview-permission.png?v=1.0.17" width="450" alt="启动权限询问">
+      <img src="preview-collapsed.png?v=1.0.18" width="360" alt="收起模式"><br>
+      <img src="preview-permission.png?v=1.0.18" width="450" alt="启动权限询问">
     </td>
   </tr>
 </table>
 
 ## 下载与安装
 
-1. 打开 [Releases](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases) 页面，下载最新的 `MUMU-Performance-Monitor-v1.0.17-win64.zip`。上一版本 v1.0.16 仍保留在它的 [Release 页面](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.16)。
+1. 打开 [Releases](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases) 页面，下载最新的 `MUMU-Performance-Monitor-v1.0.18-win64.zip`。上一版本 v1.0.17 仍保留在它的 [Release 页面](https://github.com/mumu20030802/MUMU-Performance-Monitor/releases/tag/v1.0.17)。
 2. 将压缩包完整解压到任意文件夹。
 3. **保持 `MUMU-Performance-Monitor.exe` 与 `_internal` 文件夹在同一目录**，双击 `MUMU-Performance-Monitor.exe` 启动即可。
 
@@ -103,15 +121,17 @@
 - 同一 Windows 会话只允许运行一个实例；程序已在运行时，再次双击 exe 或快捷方式会直接退出。
 - 主窗口不再占用任务栏；运行后请在 Windows 通知区域（可能收进隐藏图标区，可点击任务栏的 `^` 查看）找到托盘图标。左键单击可切换显示 / 隐藏；右键菜单可打开设置或退出。
 - 关闭窗口默认只隐藏到托盘，要真正退出请在监控窗口右键菜单或托盘菜单选择「退出监控」/「退出 MUMU性能监控」。
-- 从 v1.0.16 或更早版本升级时，请先退出旧版，再启动 v1.0.17；新版以管理员身份启动时会自动尝试清理旧版残留的 `PM_Monitor` 会话。
+- 从 v1.0.17 或更早版本升级时，请先退出旧版，再启动 v1.0.18；新版以管理员身份启动时会自动尝试清理旧版残留的 `PM_Monitor` 会话。
 
 > 本版本尚未进行数字签名，Windows SmartScreen 可能提示未知发布者。点击「更多信息 → 仍要运行」即可。
 
 ## 使用说明
 
-- **拖动**：按住窗口任意位置拖动。
-- **收起 / 展开**：点击标题栏右侧的箭头按钮。
-- **切换主题**：点击月亮 / 太阳按钮切换黑色和白色主题。
+- **切换模式**：标题栏的收起 / 展开按钮只在完整与收起之间切换；点击三条渐短横线的极简 HUD 按钮可直接进入极简。极简 HUD 右侧的返回按钮与进入按钮使用同一个图标，点击后回到进入前的完整或收起模式。
+- **极简 HUD**：固定在当前显示器右上角，显示 FPS、1%LOW、GPU、CPU、NET；固定列宽、数值右对齐、竖线分隔。可点击黑白主题、设置、返回三个按钮；其余区域鼠标穿透，不能拖动。
+- **透明度**：在设置中调节 20%～100%，完整 / 收起 / 极简三种模式的背景和文字一起变化，拖动时实时预览。
+- **拖动**：完整 / 收起模式按住窗口任意位置拖动；极简 HUD 不能拖动。
+- **切换主题**：点击月亮 / 太阳按钮切换黑色和白色主题，极简 HUD 同步切换。
 - **设置**：点击齿轮按钮，可设置开机自启动、启动权限和透明度，也可以查看关于信息。
 - **开源引用**：设置中的「开源引用」默认折叠，点击标题行展开；展开后可在滚动列表中查看依赖组件、许可证和项目链接。
 - **系统托盘**：左键单击托盘图标显示 / 隐藏窗口；右键托盘图标可选择「显示监控窗口」「隐藏到托盘」「设置」「退出」。
@@ -174,7 +194,7 @@ v1.0.16 已不再创建 PresentMon/ETW 会话，正常情况下可以与 NVIDIA 
 
 ## 关于
 
-- **程序版本**：v1.0.17
+- **程序版本**：v1.0.18
 - **作者**：MUMU_暮木（Developer & Designer）
 - **工作室**：MUMU AUDIO
 - **版权**：Copyright © 2026 MUMU AUDIO. All rights reserved.
